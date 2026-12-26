@@ -1,0 +1,6 @@
+{
+  "name": "Dxtiny Live Studio",
+  "description": "Mobile multicam live video switcher and broadcast production studio with built-in camera, wireless remote phone cameras, overlays, audio mixing, and Facebook Live streaming.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
