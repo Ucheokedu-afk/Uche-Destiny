@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Info, X } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface RoleSelectorScreenProps {
   roomCode: string;
@@ -194,15 +195,16 @@ export const RoleSelectorScreen: React.FC<RoleSelectorScreenProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <span className="hidden font-mono-tabular text-xs text-zinc-400 sm:inline">
             Room {roomCode}
           </span>
+          <PWAInstallButton compact />
           <button
             type="button"
             onClick={() => setShowInfo(true)}
             aria-label="How Switcher and Sender work"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.08] bg-[#141821] text-zinc-300 transition-colors hover:border-white/20 hover:text-white active:scale-95"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.08] bg-[#141821] text-zinc-300 transition-colors hover:border-white/20 hover:text-white active:scale-95"
           >
             <Info className="h-4 w-4" />
           </button>

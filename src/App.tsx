@@ -17,6 +17,7 @@ import { FullscreenModal } from './components/FullscreenModal';
 import { GraphicsPanel } from './components/GraphicsPanel';
 import { MonitorView } from './components/MonitorView';
 import { ProgramCompositor } from './components/ProgramCompositor';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { RemoteCameraApp } from './components/RemoteCameraApp';
 import { RoleSelectorScreen } from './components/RoleSelectorScreen';
 import { SourcesPanel } from './components/SourcesPanel';
@@ -691,21 +692,24 @@ function StudioSwitcherApp({ onSwitchMode }: { onSwitchMode: () => void }) {
           <span>{clock}</span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab('broadcast');
-            setMobileView('broadcast');
-          }}
-          className={`inline-flex min-h-[26px] shrink-0 items-center gap-1 rounded px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
-            isLive
-              ? 'bg-red-600 text-white'
-              : 'bg-zinc-100 text-zinc-950 hover:bg-white'
-          }`}
-        >
-          <Radio className="h-3 w-3" />
-          {isLive ? 'ON AIR' : 'Go Live'}
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <PWAInstallButton compact />
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('broadcast');
+              setMobileView('broadcast');
+            }}
+            className={`inline-flex min-h-[26px] shrink-0 items-center gap-1 rounded px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
+              isLive
+                ? 'bg-red-600 text-white'
+                : 'bg-zinc-100 text-zinc-950 hover:bg-white'
+            }`}
+          >
+            <Radio className="h-3 w-3" />
+            {isLive ? 'ON AIR' : 'Go Live'}
+          </button>
+        </div>
       </header>
 
       {/* Main Broadcast Control Room Workspace */}
